@@ -233,7 +233,9 @@ function nextUpHTML(i){
 function splash(si){
   const s=B.sessions[si]; if(!s||!S.anim||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   $('#spO').textContent='جلسه'; $('#spN').textContent=FA(s.n); $('#spT').textContent=s.title;
-  const sp=$('#splash'); sp.classList.remove('show'); void sp.offsetWidth; sp.classList.add('show');
+  const sp=$('#splash'); clearTimeout(splash.t); sp.classList.remove('show','hide'); void sp.offsetWidth; sp.classList.add('show');
+  splash.t=setTimeout(()=>sp.classList.remove('show'),2650);
+  sp.onclick=()=>{ clearTimeout(splash.t); sp.classList.remove('show'); sp.classList.add('hide'); setTimeout(()=>sp.classList.remove('hide'),360); };
 }
 function reveal(el){
   const items=el.querySelectorAll('.content > *, .gcard, .co, .toc-in li, .scard, .cards > *, .lockbox, .sec-kicker, .wustat, .nextup');

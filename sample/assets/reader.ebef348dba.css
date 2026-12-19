@@ -362,13 +362,17 @@ img,svg{-webkit-user-drag:none}
 .maprow{display:flex;gap:8px;margin-top:14px}
 .maprow .btn{flex:1}
 /* ===== chapter splash ===== */
-#splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0}
-#splash.show{animation:splash 1.25s cubic-bezier(.2,.8,.2,1) forwards}
+#splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;background:rgba(20,8,16,.28);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1)}
+#splash.show{animation:splashBg 2.6s ease forwards;pointer-events:auto;cursor:pointer}
+#splash.show .in{animation:splash 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+#splash.hide{animation:splashOut .35s ease forwards}
+@keyframes splashBg{0%{opacity:0}10%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes splashOut{from{opacity:1}to{opacity:0}}
 #splash .in{text-align:center;color:#fff;padding:30px 36px;border-radius:32px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2,#C8963E)));box-shadow:0 30px 80px rgba(40,10,30,.35);max-width:84vw}
 #splash .n{font-size:64px;font-weight:800;line-height:1}
 #splash .o{font-size:15px;opacity:.85;margin-top:6px}
 #splash .t{font-size:19px;font-weight:800;margin-top:8px;line-height:1.7}
-@keyframes splash{0%{opacity:0;transform:scale(.7) rotate(-4deg)}18%{opacity:1;transform:scale(1.04) rotate(0)}28%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes splash{0%{opacity:0;transform:scale(.7) rotate(-4deg)}10%{opacity:1;transform:scale(1.04) rotate(0)}16%{transform:scale(1)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
 /* ===== page turn 3D ===== */
 #stage{perspective:1600px}
 .page.flip-in-n{animation:inN .5s cubic-bezier(.2,.8,.2,1) both}
