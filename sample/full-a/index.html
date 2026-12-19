@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9D174D">
+<title>خلاصه جلسات مشاوره پیش از ازدواج (PMC)</title>
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/reader.ebef348dba.css"><style>:root{--accent:#DB2777;--accent2:#E9A23B}.hero{background:linear-gradient(140deg,#F472B6 0%,#DB2777 55%,#F5B971 140%)!important}#splash .in{background:linear-gradient(140deg,#F472B6 0%,#DB2777 55%,#F5B971 140%)!important}.wuhero{background:linear-gradient(135deg,#FB923C,#DB2777)!important}</style>
+</head>
+<body>
+<div id="app" class="hidden">
+  <header class="topbar">
+    <button class="ib" id="bMenu" aria-label="فهرست"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button class="ib" id="bBook" aria-label="نشانه‌گذاری صفحه"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <div class="tb-title"><b id="tTitle"></b><span id="tSub"></span></div>
+    <button class="xp-pill" id="bXP" aria-label="کارنامه من">⭐ <span id="xpVal">0</span><span class="t">&nbsp;امتیاز</span></button>
+    <button class="ib" id="bNote" aria-label="یادداشت این صفحه"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button>
+    <button class="ib" id="bSet" aria-label="تنظیمات"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </header>
+  <div class="segbar" id="segbar" aria-label="جلسه‌ها"></div>
+  <main id="stage"><div class="edgeglow l" id="egL"></div><div class="edgeglow r" id="egR"></div></main>
+  <div class="dockwrap"><nav class="dock" aria-label="ورق زدن">
+    <button class="dk sm" id="bPrevS" aria-label="جلسه قبل" title="جلسه قبل"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
+    <button class="dk" id="bPrev" aria-label="صفحه قبل" title="صفحه قبل"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="dkmid" id="bMap" aria-label="نقشه صفحه‌ها"><span class="rg"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" id="dkRing" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><b id="dkNum">۱</b></span><span class="tx"><small id="pgInfo"></small><span id="dkSes"></span></span></button>
+    <button class="dk primary" id="bNext" aria-label="صفحه بعد" title="صفحه بعد"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="dk sm" id="bNextS" aria-label="جلسه بعد" title="جلسه بعد"><svg viewBox="0 0 24 24"><path d="M18 6l-6 6 6 6M12 6l-6 6 6 6"/></svg></button>
+  </nav></div>
+  <input type="range" id="scrub" min="0" max="1" value="0" hidden>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="فهرست و ابزارها">
+  <div class="dhead"><b>راهنمای کتاب</b><button class="ib" data-close aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dtabs" id="dtabs">
+    <button data-t="toc" class="on">فهرست</button><button data-t="bm">نشانه‌ها</button><button data-t="notes">یادداشت‌ها</button><button data-t="find">جست‌وجو</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+<section class="bsheet" id="setSheet" aria-label="تنظیمات"></section>
+<section class="bsheet" id="noteSheet" aria-label="یادداشت"></section>
+<section class="bsheet" id="xpSheet" aria-label="کارنامه"></section>
+<section class="bsheet" id="mapSheet" aria-label="نقشه صفحه‌ها"></section>
+<div id="splash"><div class="in"><div class="o" id="spO"></div><div class="n" id="spN"></div><div class="t" id="spT"></div></div></div>
+<section class="bsheet" id="loginSheet" aria-label="ورود به نسخه کامل">
+  <div class="grab"></div><h3>🔐 ورود به نسخه کامل</h3>
+  <p style="line-height:2;color:var(--muted);margin:0 0 8px">جلسه اول رایگان است. <b>از جلسه دوم به بعد</b>، خواندن کتاب و بازی‌ها به <b>نام کاربری و رمز عبور</b> نیاز دارد. نسخه کامل ویژه خریداران است و پس از تهیه آن، نام کاربری و رمز عبور به شما داده می‌شود.</p>
+  <form class="lform" id="loginForm" autocomplete="on">
+    <input type="text" id="lgU" name="username" placeholder="نام کاربری" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="نام کاربری">
+    <input type="password" id="lgP" name="password" placeholder="رمز عبور" autocomplete="current-password" aria-label="رمز عبور">
+    <label class="lock-row" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="lgR" checked> مرا روی این دستگاه به خاطر بسپار</label>
+    <div class="lerr" id="lgE"></div>
+    <div class="cta" style="margin:0"><button class="btn primary" type="submit" id="lgB">ورود</button><button class="btn" type="button" data-close>بعداً</button></div>
+  </form>
+</section>
+<div class="toast" id="toast"></div>
+<div class="swipe-hint" id="hint">برای صفحه بعد، انگشت را از چپ به راست بکشید ←</div>
+<canvas id="confetti"></canvas>
+
+<script id="payload" type="application/json">{"web":1,"kind":"full"}</script>
+<script src="../assets/reader.774d034cca.js" defer></script>
+</body>
+</html>
